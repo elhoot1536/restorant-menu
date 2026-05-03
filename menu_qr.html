@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QR Code - مطعم أبو يوسف</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', Tahoma, Arial, sans-serif; background: #fafaf8; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; padding: 2rem; }
+.card { background: #fff; border-radius: 20px; border: 1px solid #e5e5e5; padding: 2.5rem 2rem; max-width: 420px; width: 100%; text-align: center; box-shadow: 0 4px 24px rgba(0,0,0,0.06); }
+h1 { font-size: 22px; font-weight: 700; color: #1a1a1a; margin-bottom: 4px; }
+.ar { font-size: 16px; color: #c8a84b; font-weight: 600; margin-bottom: 4px; }
+.sub { font-size: 13px; color: #888; margin-bottom: 1.5rem; }
+.qr-box { display: flex; justify-content: center; margin-bottom: 1.5rem; padding: 1rem; background: #fff; border-radius: 12px; border: 2px dashed #e0c97a; }
+.qr-box canvas, .qr-box img { border-radius: 8px; }
+.instructions { background: #fdf8ee; border-radius: 10px; padding: 1rem; margin-bottom: 1.5rem; font-size: 14px; color: #7a5f00; line-height: 1.8; }
+.btn { display: inline-block; background: #c8a84b; color: #fff; font-size: 15px; font-weight: 600; padding: 12px 28px; border-radius: 50px; text-decoration: none; border: none; cursor: pointer; transition: background 0.2s; }
+.btn:hover { background: #a8882e; }
+.divider { height: 1px; background: #eee; margin: 1.5rem 0; }
+.footer { font-size: 12px; color: #bbb; margin-top: 1.5rem; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div style="font-size:40px; margin-bottom:10px;">🍕</div>
+  <h1>Restaurant Abo Yousef</h1>
+  <div class="ar">مطعم أبو يوسف</div>
+  <div class="sub">امسح الكود لفتح المنيو الكامل</div>
+
+  <div class="qr-box">
+    <div id="qrcode"></div>
+  </div>
+
+  <div class="instructions">
+    📱 افتح كاميرا موبايلك<br>
+    🔲 وجّهها على الكود<br>
+    ✅ هيفتح المنيو فوراً
+  </div>
+
+  <div class="divider"></div>
+  <div style="font-size:13px; color:#888; margin-bottom:12px;">أو اتصل بينا مباشرة</div>
+  <div style="font-size:16px; font-weight:600; color:#c8a84b; margin-bottom:4px;">📞 01032775070</div>
+  <div style="font-size:14px; color:#555; margin-bottom:16px;">Insta Pay: 01281902436</div>
+  <div style="font-size:12px; color:#888;">📍 أم خنان بعد البنزيمة بجوار عبودة كافيه</div>
+
+  <div class="footer">Restaurant Abo Yousef © 2026</div>
+</div>
+
+<script>
+const menuHTML = `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>مطعم أبو يوسف - المنيو</title><style>*{box-sizing:border-box;margin:0;padding:0}body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:#fafaf8;color:#1a1a1a;direction:rtl}.menu-wrap{max-width:700px;margin:0 auto;padding:1rem}.header{text-align:center;padding:2rem 1rem 1.5rem;border-bottom:3px solid #c8a84b;margin-bottom:1.5rem;background:#fff;border-radius:12px}.header h1{font-size:28px;font-weight:700;color:#1a1a1a}.header .ar-name{font-size:18px;color:#c8a84b;font-weight:600;margin-top:4px}.header .subtitle{font-size:13px;color:#888;margin-top:4px}.section{background:#fff;border-radius:12px;padding:1rem;margin-bottom:1.2rem;border:0.5px solid #e5e5e5}.section-title{font-size:16px;font-weight:600;color:#c8a84b;text-align:right;padding:6px 12px;border-right:4px solid #c8a84b;background:#fdf8ee;border-radius:4px 0 0 4px;margin-bottom:10px}.th{display:grid;gap:8px;padding:6px 10px;font-size:12px;font-weight:600;color:#888;border-bottom:1px solid #eee;text-align:center}.th .n{text-align:right}.c3 .th,.c3 .row{grid-template-columns:1fr 80px 80px}.c2 .th,.c2 .row{grid-template-columns:1fr 80px}.row{display:grid;gap:8px;padding:8px 10px;border-bottom:0.5px solid #f0f0f0;align-items:center;font-size:14px}.row:last-child{border-bottom:none}.row:hover{background:#fdf8ee;border-radius:6px}.p{text-align:center;font-size:13px;color:#555}.p.g{color:#c8a84b;font-weight:700}.p.e{color:#ccc}.add-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}.add-item{background:#fdf8ee;border-radius:8px;padding:8px 10px;font-size:13px;display:flex;justify-content:space-between;align-items:center;gap:4px}.ap{color:#c8a84b;font-weight:700;white-space:nowrap}.contact-box{background:#fff;border-radius:12px;padding:1.2rem;border:0.5px solid #e5e5e5;margin-top:1.2rem}.ct{text-align:center;font-weight:600;color:#1a1a1a;margin-bottom:12px;font-size:16px}.cr{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:0.5px solid #f0f0f0;font-size:14px}.cr:last-of-type{border-bottom:none}.cl{color:#888;font-size:13px}.cv{font-weight:600;color:#1a1a1a}.cv.g{color:#c8a84b}.note{font-size:12px;color:#888;text-align:center;margin-top:8px;line-height:1.6}.footer{text-align:center;padding:1rem;font-size:12px;color:#bbb;margin-top:1rem}@media(max-width:480px){.add-grid{grid-template-columns:1fr 1fr}.c3 .th,.c3 .row{grid-template-columns:1fr 65px 65px}}</style></head><body><div class="menu-wrap"><div class="header"><div style="font-size:36px;margin-bottom:8px">🍕</div><h1>Restaurant Abo Yousef</h1><div class="ar-name">مطعم أبو يوسف</div><div class="subtitle">المنيو الكامل</div></div><div class="section c3"><div class="section-title">🥞 كريب وسورى</div><div class="th"><span class="n">الصنف</span><span>كريب</span><span>سورى</span></div><div class="row"><span>بطاطس</span><span class="p">35</span><span class="p">25</span></div><div class="row"><span>بطاطس رومي</span><span class="p">45</span><span class="p">35</span></div><div class="row"><span>بقيه كريمي</span><span class="p">55</span><span class="p">50</span></div><div class="row"><span>استريس</span><span class="p">80</span><span class="p">75</span></div><div class="row"><span>مكس فراخ</span><span class="p">100</span><span class="p">80</span></div><div class="row"><span>زنور</span><span class="p">80</span><span class="p">75</span></div><div class="row"><span>شاورما</span><span class="p">90</span><span class="p">80</span></div><div class="row"><span>هوت دوج</span><span class="p">60</span><span class="p">50</span></div><div class="row"><span>سقلو</span><span class="p">60</span><span class="p">55</span></div></div><div class="section c3"><div class="section-title">🍕 بيتزا</div><div class="th"><span class="n">الصنف</span><span>كبيره</span><span>صغيره</span></div><div class="row"><span>مارجريتا</span><span class="p">80</span><span class="p">50</span></div><div class="row"><span>خضار</span><span class="p">85</span><span class="p">50</span></div><div class="row"><span>تشكن</span><span class="p">110</span><span class="p">60</span></div><div class="row"><span>تشكن رانش</span><span class="p">130</span><span class="p">75</span></div><div class="row"><span>تشكن باربيكيو</span><span class="p">130</span><span class="p">75</span></div><div class="row"><span>تشكن تكساس</span><span class="p">150</span><span class="p">90</span></div><div class="row"><span>سلامي</span><span class="p">110</span><span class="p e">—</span></div><div class="row"><span>لحم مفروم</span><span class="p">130</span><span class="p">70</span></div><div class="row"><span>مكس جبن</span><span class="p">120</span><span class="p">70</span></div><div class="row"><span>فور سيزون</span><span class="p">150</span><span class="p e">—</span></div><div class="row"><span>فور سيزون VIP</span><span class="p g">200</span><span class="p e">—</span></div><div class="row"><span>استريس</span><span class="p">120</span><span class="p">70</span></div><div class="row"><span>هوت دوج</span><span class="p">100</span><span class="p">50</span></div><div class="row"><span>تونة</span><span class="p">140</span><span class="p e">—</span></div><div class="row"><span>سقلو</span><span class="p">100</span><span class="p">50</span></div><div class="row"><span>جمبري</span><span class="p g">200</span><span class="p">120</span></div></div><div class="section c2"><div class="section-title">🍝 الباستا مكرونة</div><div class="th"><span class="n">الصنف</span><span>السعر</span></div><div class="row"><span>مكرونة نجرسكو</span><span class="p g">100</span></div><div class="row"><span>مكرونة ماك أندتشيز</span><span class="p">120</span></div><div class="row"><span>مكرونة وايت صوص</span><span class="p">60</span></div></div><div class="section"><div class="section-title">➕ الإضافات</div><div class="add-grid"><div class="add-item"><span>استاف كراست</span><span class="ap">50</span></div><div class="add-item"><span>رانش</span><span class="ap">20</span></div><div class="add-item"><span>تكساس</span><span class="ap">30</span></div><div class="add-item"><span>استريس</span><span class="ap">15</span></div><div class="add-item"><span>بطاطس صغير</span><span class="ap">10</span></div><div class="add-item"><span>بطاطس كبير</span><span class="ap">15</span></div><div class="add-item"><span>مايونيز</span><span class="ap">10</span></div><div class="add-item"><span>كاتشب</span><span class="ap">5</span></div><div class="add-item"><span>باريكيو</span><span class="ap">10</span></div><div class="add-item"><span>ثوميه</span><span class="ap">5</span></div><div class="add-item"><span>جبنة موزاريلا</span><span class="ap">20</span></div><div class="add-item"><span>شاورما</span><span class="ap">25</span></div></div></div><div class="contact-box"><div class="ct">📞 تواصل معنا</div><div class="cr"><span class="cl">Cash</span><span class="cv g">01032775070</span></div><div class="cr"><span class="cl">Insta Pay</span><span class="cv">01281902436</span></div><div class="note">📍 أم خنان بعد البنزيمة بجوار عبودة كافيه</div><div class="note">يرجى التجنب الاتصال في أوقات الصلاة</div></div><div class="footer">Restaurant Abo Yousef © 2026</div></div></body></html>`;
+
+const blob = new Blob([menuHTML], {type: 'text/html;charset=utf-8'});
+const url = URL.createObjectURL(blob);
+
+new QRCode(document.getElementById("qrcode"), {
+  text: url,
+  width: 220,
+  height: 220,
+  colorDark: "#1a1a1a",
+  colorLight: "#ffffff",
+  correctLevel: QRCode.CorrectLevel.M
+});
+
+document.querySelector('.btn') && (document.querySelector('.btn').onclick = function() {
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'menu-abo-yousef.html';
+  a.click();
+});
+</script>
+
+<div style="margin-top:1.5rem;">
+  <button class="btn" onclick="downloadMenu()">⬇️ تحميل المنيو</button>
+</div>
+
+<script>
+function downloadMenu() {
+  const menuHTML = document.querySelector('script:not([src])').textContent.match(/const menuHTML = `([\s\S]*?)`;/)[1];
+  const blob = new Blob([menuHTML], {type: 'text/html;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'menu-abo-yousef.html';
+  a.click();
+}
+</script>
+</body>
+</html>
