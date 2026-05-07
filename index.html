@@ -1,133 +1,378 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>مطعم أبو يوسف - المنيو</title>
-<style>
-* { box-sizing: border-box; margin: 0; padding: 0; }
-body { font-family: 'Segoe UI', Tahoma, Arial, sans-serif; background: #fafaf8; color: #1a1a1a; direction: rtl; }
-.menu-wrap { max-width: 700px; margin: 0 auto; padding: 1rem; }
-.header { text-align: center; padding: 2rem 1rem 1.5rem; border-bottom: 3px solid #c8a84b; margin-bottom: 1.5rem; background: #fff; border-radius: 12px; }
-.header h1 { font-size: 28px; font-weight: 700; color: #1a1a1a; letter-spacing: 1px; }
-.header .ar-name { font-size: 18px; color: #c8a84b; font-weight: 600; margin-top: 4px; }
-.header .subtitle { font-size: 13px; color: #888; margin-top: 4px; }
-.section { background: #fff; border-radius: 12px; padding: 1rem; margin-bottom: 1.2rem; border: 0.5px solid #e5e5e5; }
-.section-title { font-size: 16px; font-weight: 600; color: #c8a84b; text-align: right; padding: 6px 12px; border-right: 4px solid #c8a84b; background: #fdf8ee; border-radius: 4px 0 0 4px; margin-bottom: 10px; }
-.table-header { display: grid; gap: 8px; padding: 6px 10px; font-size: 12px; font-weight: 600; color: #888; border-bottom: 1px solid #eee; text-align: center; }
-.table-header .name-col { text-align: right; }
-.three-col .table-header, .three-col .menu-row { grid-template-columns: 1fr 90px 90px; }
-.two-col .table-header, .two-col .menu-row { grid-template-columns: 1fr 90px; }
-.menu-row { display: grid; gap: 8px; padding: 8px 10px; border-bottom: 0.5px solid #f0f0f0; align-items: center; font-size: 14px; transition: background 0.15s; }
-.menu-row:last-child { border-bottom: none; }
-.menu-row:hover { background: #fdf8ee; border-radius: 6px; }
-.item-name { text-align: right; }
-.price { text-align: center; font-size: 13px; color: #555; }
-.price.gold { color: #c8a84b; font-weight: 700; }
-.price.empty { color: #ccc; }
-.add-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
-.add-item { background: #fdf8ee; border-radius: 8px; padding: 8px 10px; font-size: 13px; display: flex; justify-content: space-between; align-items: center; gap: 4px; }
-.add-price { color: #c8a84b; font-weight: 700; white-space: nowrap; }
-.contact-box { background: #fff; border-radius: 12px; padding: 1.2rem; border: 0.5px solid #e5e5e5; margin-top: 1.2rem; }
-.contact-title { text-align: center; font-weight: 600; color: #1a1a1a; margin-bottom: 12px; font-size: 16px; }
-.contact-row { display: flex; justify-content: space-between; align-items: center; padding: 6px 0; border-bottom: 0.5px solid #f0f0f0; font-size: 14px; flex-wrap: wrap; gap: 4px; }
-.contact-row:last-of-type { border-bottom: none; }
-.contact-label { color: #888; font-size: 13px; }
-.contact-value { font-weight: 600; color: #1a1a1a; }
-.contact-value.gold { color: #c8a84b; }
-.note { font-size: 12px; color: #888; text-align: center; margin-top: 8px; line-height: 1.6; }
-.footer { text-align: center; padding: 1rem; font-size: 12px; color: #bbb; margin-top: 1rem; }
-@media (max-width: 480px) {
-  .add-grid { grid-template-columns: 1fr 1fr; }
-  .three-col .table-header, .three-col .menu-row { grid-template-columns: 1fr 70px 70px; }
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مطعم أبو يوسف - المنيو المصور</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+      background: #f4f4f2;
+      color: #1a1a1a;
+      direction: rtl;
+      line-height: 1.6;
+    }
+
+    .menu-wrap {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 1rem;
+    }
+
+    .header {
+      text-align: center;
+      padding: 2.5rem 1rem;
+      border-bottom: 4px solid #c8a84b;
+      margin-bottom: 2rem;
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    }
+
+    .header h1 {
+      font-size: 32px;
+      font-weight: 800;
+      color: #1a1a1a;
+    }
+
+    .header .ar-name {
+      font-size: 22px;
+      color: #c8a84b;
+      font-weight: 700;
+      margin-top: 5px;
+    }
+
+    .header .subtitle {
+      font-size: 14px;
+      color: #666;
+      margin-top: 8px;
+      font-style: italic;
+    }
+
+    .section {
+      background: #fff;
+      border-radius: 20px;
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    }
+
+    .section-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: #c8a84b;
+      margin-bottom: 1.5rem;
+      border-right: 5px solid #c8a84b;
+      padding-right: 15px;
+    }
+
+    /* Grid Layout for items */
+    .items-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 15px;
+    }
+
+    .menu-card {
+      display: flex;
+      align-items: center;
+      background: #fff;
+      border: 1px solid #eee;
+      border-radius: 15px;
+      overflow: hidden;
+      padding: 10px;
+      transition: transform 0.2s;
+    }
+
+    .menu-card:hover {
+      transform: scale(1.01);
+      border-color: #c8a84b;
+    }
+
+    .item-img {
+      width: 80px;
+      height: 80px;
+      border-radius: 12px;
+      object-fit: cover;
+      margin-left: 15px;
+      background: #fdf8ee;
+      flex-shrink: 0;
+    }
+
+    .item-details {
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .item-name {
+      font-size: 16px;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 4px;
+    }
+
+    .price-box {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .price-tag {
+      background: #fdf8ee;
+      padding: 2px 10px;
+      border-radius: 6px;
+      font-size: 13px;
+      color: #555;
+      border: 1px solid #f2e6c4;
+    }
+
+    .price-tag b {
+      color: #c8a84b;
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .add-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 10px;
+    }
+
+    .add-item {
+      background: #fdf8ee;
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 13px;
+      display: flex;
+      justify-content: space-between;
+      border: 1px dashed #c8a84b;
+    }
+
+    .contact-box {
+      background: #1a1a1a;
+      color: white;
+      border-radius: 20px;
+      padding: 2rem;
+      margin-top: 2rem;
+      text-align: center;
+    }
+
+    .contact-title {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 15px;
+      color: #c8a84b;
+    }
+
+    .contact-row {
+      margin-bottom: 10px;
+      font-size: 16px;
+    }
+
+    .contact-row span {
+      color: #c8a84b;
+      font-weight: bold;
+    }
+
+    .note {
+      font-size: 13px;
+      opacity: 0.8;
+      margin-top: 15px;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 2rem;
+      font-size: 12px;
+      color: #888;
+    }
+
+    @media (min-width: 600px) {
+      .items-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+  </style>
 </head>
+
 <body>
-<div class="menu-wrap">
+  <div class="menu-wrap">
 
-  <div class="header">
-    <div style="font-size:36px; margin-bottom:8px;">🍕</div>
-    <h1>Restaurant Abo Yousef</h1>
-    <div class="ar-name">مطعم أبو يوسف</div>
-    <div class="subtitle">المنيو الكامل</div>
-  </div>
-
-  <!-- كريب وسورى -->
-  <div class="section three-col">
-    <div class="section-title">🥞 كريب وسورى</div>
-    <div class="table-header"><span class="name-col">الصنف</span><span>كريب</span><span>سورى</span></div>
-    <div class="menu-row"><span class="item-name">بطاطس</span><span class="price">35</span><span class="price">25</span></div>
-    <div class="menu-row"><span class="item-name">بطاطس رومي</span><span class="price">45</span><span class="price">35</span></div>
-    <div class="menu-row"><span class="item-name">بقيه كريمي</span><span class="price">55</span><span class="price">50</span></div>
-    <div class="menu-row"><span class="item-name">استريس</span><span class="price">80</span><span class="price">75</span></div>
-    <div class="menu-row"><span class="item-name">مكس فراخ</span><span class="price">100</span><span class="price">80</span></div>
-    <div class="menu-row"><span class="item-name">زنور</span><span class="price">80</span><span class="price">75</span></div>
-    <div class="menu-row"><span class="item-name">شاورما</span><span class="price">90</span><span class="price">80</span></div>
-    <div class="menu-row"><span class="item-name">هوت دوج</span><span class="price">60</span><span class="price">50</span></div>
-    <div class="menu-row"><span class="item-name">سقلو</span><span class="price">60</span><span class="price">55</span></div>
-  </div>
-
-  <!-- بيتزا -->
-  <div class="section three-col">
-    <div class="section-title">🍕 بيتزا</div>
-    <div class="table-header"><span class="name-col">الصنف</span><span>كبيره</span><span>صغيره</span></div>
-    <div class="menu-row"><span class="item-name">مارجريتا</span><span class="price">80</span><span class="price">50</span></div>
-    <div class="menu-row"><span class="item-name">خضار</span><span class="price">85</span><span class="price">50</span></div>
-    <div class="menu-row"><span class="item-name">تشكن</span><span class="price">110</span><span class="price">60</span></div>
-    <div class="menu-row"><span class="item-name">تشكن رانش</span><span class="price">130</span><span class="price">75</span></div>
-    <div class="menu-row"><span class="item-name">تشكن باربيكيو</span><span class="price">130</span><span class="price">75</span></div>
-    <div class="menu-row"><span class="item-name">تشكن تكساس</span><span class="price">150</span><span class="price">90</span></div>
-    <div class="menu-row"><span class="item-name">سلامي</span><span class="price">110</span><span class="price empty">—</span></div>
-    <div class="menu-row"><span class="item-name">لحم مفروم</span><span class="price">130</span><span class="price">70</span></div>
-    <div class="menu-row"><span class="item-name">مكس جبن</span><span class="price">120</span><span class="price">70</span></div>
-    <div class="menu-row"><span class="item-name">فور سيزون</span><span class="price">150</span><span class="price empty">—</span></div>
-    <div class="menu-row"><span class="item-name">فور سيزون VIP</span><span class="price gold">200</span><span class="price empty">—</span></div>
-    <div class="menu-row"><span class="item-name">استريس</span><span class="price">120</span><span class="price">70</span></div>
-    <div class="menu-row"><span class="item-name">هوت دوج</span><span class="price">100</span><span class="price">50</span></div>
-    <div class="menu-row"><span class="item-name">تونة</span><span class="price">140</span><span class="price empty">—</span></div>
-    <div class="menu-row"><span class="item-name">سقلو</span><span class="price">100</span><span class="price">50</span></div>
-    <div class="menu-row"><span class="item-name">جمبري</span><span class="price gold">200</span><span class="price">120</span></div>
-  </div>
-
-  <!-- باستا -->
-  <div class="section two-col">
-    <div class="section-title">🍝 الباستا مكرونة</div>
-    <div class="table-header"><span class="name-col">الصنف</span><span>السعر</span></div>
-    <div class="menu-row"><span class="item-name">مكرونة نجرسكو</span><span class="price gold">100</span></div>
-    <div class="menu-row"><span class="item-name">مكرونة ماك أندتشيز</span><span class="price">120</span></div>
-    <div class="menu-row"><span class="item-name">مكرونة وايت صوص</span><span class="price">60</span></div>
-  </div>
-
-  <!-- إضافات -->
-  <div class="section">
-    <div class="section-title">➕ الإضافات</div>
-    <div class="add-grid">
-      <div class="add-item"><span>استاف كراست (حشو أطراف)</span><span class="add-price">50</span></div>
-      <div class="add-item"><span>رانش</span><span class="add-price">20</span></div>
-      <div class="add-item"><span>تكساس</span><span class="add-price">30</span></div>
-      <div class="add-item"><span>استريس</span><span class="add-price">15</span></div>
-      <div class="add-item"><span>باكت بطاطس صغير</span><span class="add-price">10</span></div>
-      <div class="add-item"><span>باكت بطاطس كبير</span><span class="add-price">15</span></div>
-      <div class="add-item"><span>مايونيز</span><span class="add-price">10</span></div>
-      <div class="add-item"><span>كاتشب</span><span class="add-price">5</span></div>
-      <div class="add-item"><span>باريكيو</span><span class="add-price">10</span></div>
-      <div class="add-item"><span>ثوميه</span><span class="add-price">5</span></div>
-      <div class="add-item"><span>جبنة موزاريلا</span><span class="add-price">20</span></div>
-      <div class="add-item"><span>شاورما</span><span class="add-price">25</span></div>
+    <div class="header">
+      <div style="font-size:50px; margin-bottom:10px;">👨‍🍳</div>
+      <h1>Restaurant Abo Yousef</h1>
+      <div class="ar-name">مطعم أبو يوسف</div>
+      <div class="subtitle">أشهى المأكولات الإيطالية والشرقية</div>
     </div>
-  </div>
 
-  <!-- تواصل -->
-  <div class="contact-box">
-    <div class="contact-title">📞 تواصل معنا</div>
-    <div class="contact-row"><span class="contact-label">Cash</span><span class="contact-value gold">01032775070</span></div>
-    <div class="contact-row"><span class="contact-label">Insta Pay</span><span class="contact-value">01281902436</span></div>
-    <div class="note">📍 أم خنان بعد البنزيمة بجوار عبودة كافيه</div>
-    <div class="note">يرجى التجنب الاتصال في أوقات الصلاة</div>
-  </div>
+    <!-- كريب وسورى -->
+    <div class="section">
+      <div class="section-title">🥞 الكريب والسوري</div>
+      <div class="items-grid">
+        <!-- بطاطس -->
+        <div class="menu-card">
+          <img src="https://images.unsplash.com/photo-1518013431117-eb1465fa5752?auto=format&fit=crop&w=200&q=80"
+            alt="بطاطس" class="item-img">
+          <div class="item-details">
+            <div class="item-name">ساندوتش بطاطس</div>
+            <div class="price-box">
+              <span class="price-tag">كريب: <b>35</b></span>
+              <span class="price-tag">سوري: <b>25</b></span>
+            </div>
+          </div>
+        </div>
+        <!-- استربس -->
+        <div class="menu-card">
+          <img src="https://images.unsplash.com/photo-1562967914-6cbb0f892215?auto=format&fit=crop&w=200&q=80"
+            alt="استربس" class="item-img">
+          <div class="item-details">
+            <div class="item-name">استربس (دجاج مقرمش)</div>
+            <div class="price-box">
+              <span class="price-tag">كريب: <b>80</b></span>
+              <span class="price-tag">سوري: <b>75</b></span>
+            </div>
+          </div>
+        </div>
+        <!-- شاورما -->
+        <div class="menu-card">
+          <img src="https://images.unsplash.com/photo-1633321088392-892f33370603?auto=format&fit=crop&w=200&q=80"
+            alt="شاورما" class="item-img">
+          <div class="item-details">
+            <div class="item-name">شاورما دجاج</div>
+            <div class="price-box">
+              <span class="price-tag">كريب: <b>90</b></span>
+              <span class="price-tag">سوري: <b>80</b></span>
+            </div>
+          </div>
+        </div>
+        <!-- مكس فراخ -->
+        <div class="menu-card">
+          <img src="photo-1626074353765-517a681e40be.avif"
+            alt="مكس فراخ" class="item-img">
+          <div class="item-details">
+            <div class="item-name">مكس فراخ (VIP)</div>
+            <div class="price-box">
+              <span class="price-tag">كريب: <b>100</b></span>
+              <span class="price-tag">سوري: <b>80</b></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
 
-  <div class="footer">Restaurant Abo Yousef © 2026</div>
-</div>
+    <!-- بيتزا -->
+    <div class="section">
+      <div class="section-title">🍕 البيتزا الإيطالية</div>
+      <div class="items-grid">
+        <!-- مارجريتا -->
+        <div class="menu-card">
+          <img src="photo/photo-1565299624946-b28f40a0ae38.avif"
+            alt="مارجريتا" class="item-img">
+          <div class="item-details">
+            <div class="item-name">بيتزا مارجريتا</div>
+            <div class="price-box">
+              <span class="price-tag">كبير: <b>80</b></span>
+              <span class="price-tag">صغير: <b>50</b></span>
+            </div>
+          </div>
+        </div>
+        <!-- تشكن رانش -->
+        <div class="menu-card">
+          <img src="photo/photo-1513104890138-7c749659a591.avif"
+            alt="رانش" class="item-img">
+          <div class="item-details">
+            <div class="item-name">تشكن رانش</div>
+            <div class="price-box">
+              <span class="price-tag">كبير: <b>130</b></span>
+              <span class="price-tag">صغير: <b>75</b></span>
+            </div>
+          </div>
+        </div>
+        <!-- مكس جبن -->
+        <div class="menu-card">
+          <img src="photo/photo-1548365328-8c6db3220e4c.jpg" alt="جبن"
+            class="item-img">
+          <div class="item-details">
+            <div class="item-name">مكس جبن</div>
+            <div class="price-box">
+              <span class="price-tag">كبير: <b>120</b></span>
+              <span class="price-tag">صغير: <b>70</b></span>
+            </div>
+          </div>
+        </div>
+        <!-- جمبري -->
+        <div class="menu-card">
+          <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=200&q=80"
+            alt="جمبري" class="item-img">
+          <div class="item-details">
+            <div class="item-name">بيتزا جمبري</div>
+            <div class="price-box">
+              <span class="price-tag">كبير: <b>200</b></span>
+              <span class="price-tag">صغير: <b>120</b></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- باستا -->
+    <div class="section">
+      <div class="section-title">🍝 الباستا والمكرونة</div>
+      <div class="items-grid">
+        <div class="menu-card">
+          <img src="https://images.unsplash.com/photo-1473093226795-af9932fe5856?auto=format&fit=crop&w=200&q=80"
+            alt="نجرسكو" class="item-img">
+          <div class="item-details">
+            <div class="item-name">مكرونة نجرسكو</div>
+            <div class="price-box">
+              <span class="price-tag">السعر: <b>100 ج.م</b></span>
+            </div>
+          </div>
+        </div>
+        <div class="menu-card">
+          <img src="https://images.unsplash.com/photo-1543339494-b4cd4f7ba686?auto=format&fit=crop&w=200&q=80"
+            alt="ماك أند تشيز" class="item-img">
+          <div class="item-details">
+            <div class="item-name">ماك أند تشيز</div>
+            <div class="price-box">
+              <span class="price-tag">السعر: <b>120 ج.م</b></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- إضافات -->
+    <div class="section">
+      <div class="section-title">➕ الإضافات</div>
+      <div class="add-grid">
+        <div class="add-item"><span>استاف كراست</span><b>50</b></div>
+        <div class="add-item"><span>صوص رانش</span><b>20</b></div>
+        <div class="add-item"><span>باكت بطاطس</span><b>15</b></div>
+        <div class="add-item"><span>موزاريلا زيادة</span><b>20</b></div>
+      </div>
+    </div>
+
+    <!-- تواصل -->
+    <div class="contact-box">
+      <div class="contact-title">📞 اطلب الآن</div>
+      <div class="contact-row">فودافون كاش: <span>01032775070</span></div>
+      <div class="contact-row">إنستا باي: <span>01281902436</span></div>
+      <div class="note">📍 أم خنان - بعد البنزينة بجوار عبودة كافيه</div>
+      <div class="note" style="color: #c8a84b;">⚠️ يرجى عدم الاتصال أوقات الصلاة</div>
+    </div>
+
+    <div class="footer">Restaurant Abo Yousef © 2026 - صُنع بكل حب</div>
+  </div>
 </body>
+
 </html>
